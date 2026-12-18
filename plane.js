@@ -1,7 +1,7 @@
 const SIZE = { w: 1000, h: 625 }
 const MIN_LINES = 250
 const MAX_LINES = 160000
-const complexity = (p) => Math.max(-10, Math.min(10, -10 + (20 * Math.log10(p.lines / MIN_LINES)) / Math.log10(MAX_LINES / MIN_LINES)))
+const complexity = (p) => p.complex ?? Math.max(-10, Math.min(10, -10 + (20 * Math.log10(p.lines / MIN_LINES)) / Math.log10(MAX_LINES / MIN_LINES)))
 const pos = (p) => ({ x: ((complexity(p) + 10) / 20) * 100, y: ((10 - p.useful) / 20) * 100 })
 const dominated = (p, all) => all.some((q) => q !== p && q.lines <= p.lines && q.useful >= p.useful && (q.lines < p.lines || q.useful > p.useful))
 const frontier = (all) => all.filter((p) => !dominated(p, all)).sort((a, b) => a.lines - b.lines)
@@ -40,9 +40,10 @@ if (editing) {
     const box = plane.getBoundingClientRect()
     const move = (m) => {
       const q = (v) => Math.round(v * 2) / 2
+      p.complex = Math.max(-10, Math.min(10, q(((m.clientX - box.left) / box.width) * 20 - 10)))
       p.useful = Math.max(-10, Math.min(10, q(10 - ((m.clientY - box.top) / box.height) * 20)))
       render()
-      localStorage.setItem('projects', JSON.stringify(Object.fromEntries(window.PROJECTS.map(({ name, useful }) => [name, { useful }]))))
+      localStorage.setItem('projects', JSON.stringify(Object.fromEntries(window.PROJECTS.map(({ name, useful, complex }) => [name, { useful, complex }]))))
     }
     const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up) }
     addEventListener('pointermove', move)
