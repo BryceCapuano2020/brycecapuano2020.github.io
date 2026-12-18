@@ -1,7 +1,7 @@
 window.PROJECTS = [
   { name: 'Ingot', desc: 'Agent-native personal finance, Plaid-powered, with an MCP server', key: true, taste: 6, useful: 9.5, live: '/ingot/demo/?demo', repo: 'finances' },
-  { name: 'Paper TV', desc: 'Replaced my Fire TV home screen', key: true, taste: 4.5, useful: 9.5, live: '/firetv-paper/', repo: 'firetv-paper' },
-  { name: 'MV Path', desc: 'Checks whether the Mill Valley bike path is flooded', taste: 0.5, useful: 8.5, live: 'https://brycecapuano2020.github.io/mv-path-flood/', repo: 'mv-path-flood' },
+  { name: 'Paper TV', desc: 'Replaced my Fire TV home screen', key: true, taste: -0.5, useful: 9.5, live: '/firetv-paper/', repo: 'firetv-paper' },
+  { name: 'MV Path', desc: 'Checks whether the Mill Valley bike path is flooded', taste: 1.5, useful: 8.5, live: 'https://brycecapuano2020.github.io/mv-path-flood/', repo: 'mv-path-flood' },
   { name: 'Run vs Ride', desc: 'Compares running and cycling fitness in one unit', taste: -5.5, useful: -2, live: '/running-cycling/', repo: 'RunningCyclingAnalysis' },
   { name: 'Throughline', desc: 'Data stories where every statistic is recomputed', taste: -10, useful: 1.5, live: '/throughline/', repo: 'DataVisualizations' },
   { name: 'Atlas', desc: 'Where everyday objects\' parts come from, with evidence', taste: -4, useful: -2, live: '/atlas/', repo: 'supply-chain-atlas' },
