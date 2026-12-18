@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Privacy policy · RunningCyclingAnalysis</title>
+    <meta
+      name="description"
+      content="What RunningCyclingAnalysis stores, where, for how long, and how to delete it."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" crossorigin href="./assets/privacy-B1-3TklB.css">
+  </head>
+  <body>
+    <header class="header">
+      <div class="wrap header__inner">
+        <a class="header__brand" href="/">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect class="brand-mark__tile" width="32" height="32" rx="7" />
+            <path
+              class="brand-mark__run"
+              d="M5 22C10 21 13 17 16 13C19 9 22 7 27 7"
+              fill="none"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              class="brand-mark__ride"
+              d="M5 12C10 12 13 15 16 18C19 21 22 24 27 24"
+              fill="none"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="header__name">Running Cycling Analysis</span>
+        </a>
+        <a class="header__profile" href="/#/profile">Profile</a>
+      </div>
+    </header>
+
+    <main class="wrap policy">
+      <h1>Privacy policy</h1>
+
+      <p class="lede">
+        Analysis runs in your browser, and on the server too for accounts that have server results
+        enabled. Without an account, files are not uploaded. With an account, your profile and
+        activity summaries are stored on Cloudflare, and original files only if you choose. We do
+        not sell your data, and the app has no analytics or advertising trackers.
+      </p>
+
+      <p>
+        RunningCyclingAnalysis is run by Bryce Capuano, and its source is public on
+        <a href="https://github.com/BryceCapuano2020/RunningCyclingAnalysis">GitHub</a>. Privacy
+        requests go to the repository's
+        <a href="https://github.com/BryceCapuano2020/RunningCyclingAnalysis/issues">issues</a>. Do
+        not put personal data in them.
+      </p>
+
+      <h2>Without an account</h2>
+      <ul>
+        <li>
+          A Strava export's profile.csv is read for one thing: the weight, offered as the starting
+          value of the weight question before your files are analysed. Its name, email address and
+          place are not kept or sent, and the weight is kept only if you confirm it.
+        </li>
+        <li>
+          Each activity's summary is kept in this browser's IndexedDB where the browser allows, so
+          results survive a reload, and anyone using this browser can see them. The summary:
+          <ul>
+            <li>
+              It holds the figures shown: times, distances, elevation gain, the power source
+              (measured, estimated or none), splits per km and mile (flat-pace times, climb and
+              heart rate), moving time, heart-rate and power, average power, best efforts, climbs,
+              power-meter calibration sums, the indoor flag and data-quality flags, a mark on a run
+              at walking pace, a race mark when a Strava export tags the activity as a race, and the
+              file name.
+            </li>
+            <li>
+              Its name comes from the activity list in a Strava export or the activity summaries in
+              a Garmin export, else the title in the file, else the start time and sport. A name
+              from an export is kept as the export writes it, and can name a place.
+            </li>
+            <li>
+              For an outdoor activity with GPS it also holds an outline of the route with no
+              coordinates or scale. The outline is kept only in this browser and is never uploaded.
+            </li>
+            <li>The summary has no per-second data or original file, and it does not expire.</li>
+            <li>
+              When one file yields several summaries, including a split activity, each keeps a
+              SHA-256 hash of that file, so they are shown together. Summaries kept from now on also
+              keep the file name and a SHA-256 hash of the file, for adding them to an account
+              later.
+            </li>
+          </ul>
+        </li>
+        <li>
+          Settings are kept in this browser's local storage: weight, bike and gear weight, units,
+          year and sex if given (rca.preferences.v1), whether setup is answered (rca.setup.v1, one
+          answer for the whole browser), and the view period you pick, under rca.period.v1. Signing
+          out and deleting your account clear the settings in rca.preferences.v1, so the next person
+          using this browser starts from the defaults. Signed in, your account keeps the view period
+          too, and this browser's copy follows it; signing out and deleting your account clear that
+          copy as well. Remove all my activities leaves them. The setup answer stays on this
+          browser, where anyone using it can see it. Clearing this site's data removes them. A flag
+          named rca.aboutDataSeen records which data notes you have read. Signing out and Remove all
+          my activities remove it; deleting your account leaves it.
+        </li>
+        <li>
+          Dated settings you add on Profile when signed out, a weight, max heart rate or threshold
+          from a date, are kept in this browser's local storage under rca.measurements.v1. Signed
+          in, they are kept in your account instead.
+        </li>
+        <li>
+          If you choose to keep the power of a ride that the analysis set aside as implausible, the
+          ride's id is kept in this browser's local storage under rca.keepPower.v1. Signed out it
+          stays there and is never uploaded. Signed in, your account keeps it too, and this
+          browser's copy follows the account's. It holds no activity data. Signing out clears this
+          browser's copy and your account keeps its own; deleting your account removes both, and
+          Remove all my activities clears it; a session that expires does not.
+        </li>
+        <li>
+          A note in this browser's local storage, named rca.settingsOwner.v1, holds the random id of
+          the account whose settings this browser's copy follows, from your first sign-in until you
+          sign out, so one person's choices are not saved to another's account. Signing out and
+          deleting your account remove it.
+        </li>
+        <li>
+          A flag in this browser's local storage, named rca.kept.v1, says whether this browser had
+          results to show at its last visit, signed in or not, so a reload can show them at once. It
+          holds no activity data.
+        </li>
+        <li>
+          A database in this browser, named rca-checkin, remembers which files of yours the app has
+          already read, so adding the same export again does not read each file again.
+          <ul>
+            <li>
+              For each file it keeps a SHA-256 hash of the file, its size, the sport and start
+              second of the workouts in it, a short signature of what the export's list says about
+              it, and the model revision it was read with.
+            </li>
+            <li>
+              The same database keeps a short summary of the library as it stood before your last
+              import, so the page can say what that import changed: the sport and start second of
+              each workout, counts, the values and dates of your best efforts, the state words of
+              your fitness card and the dates of the changes your years list, and whether you have
+              seen what was said.
+            </li>
+            <li>It holds no names, routes or heart rates, and it is never uploaded.</li>
+            <li>
+              Remove all my activities, signing out and deleting your account clear it, and signing
+              in as someone else clears the other account's rows. Nothing is written for a session
+              that keeps nothing in this browser.
+            </li>
+          </ul>
+        </li>
+        <li>
+          A second flag, named rca.deviceKept.v1, says whether the summaries kept in this browser
+          were there at the last visit, so the app can tell you when the browser has cleared them.
+          It holds no activity data. After your first import is kept, the app also asks the browser
+          to keep this site's storage, which sends nothing anywhere. If the browser will not, the
+          app says so once and notes that in a third flag, rca.persistNote.v1.
+        </li>
+        <li>
+          A short record of each import is kept in this browser (database rca-import-meta): the
+          names and sizes of the files it was given (the first 50 of a large drop), how many
+          activity files it read, and whether it finished. It lets a page that loads after an import
+          was cut off say so. The last five per library are kept. A record is dropped once a later
+          import makes it whole. A random id for the tab, with no link to you, is kept in this tab's
+          session storage (rca.importTab.v1) so a reload can tell what it left behind. It is never
+          uploaded. Signing out and deleting your account clear the account's, and so does Remove
+          all my activities, which is offered only when signed out.
+        </li>
+        <li>
+          If you choose to count a run that is at walking pace, the choice is kept in this browser's
+          local storage under rca.countedRuns.v1 as the run's sport and start time in seconds.
+          Signed out it stays there and is never uploaded. Signed in, your account keeps it too, and
+          this browser's copy follows the account's. Signing out clears this browser's copy and your
+          account keeps its own; deleting your account removes both. Remove all my activities, which
+          is offered only when signed out, clears it too.
+        </li>
+        <li>
+          Lifting sets you log are kept in this browser, in a database named rca-lifts. Signed out,
+          they live only there, are never uploaded, and stay until you clear this site's data.
+          Signed in, the same database holds a copy of your account's sets and the changes not yet
+          sent. Signing out removes the copy and keeps the unsent changes for your next sign-in.
+          Signing in as someone else removes every other account's rows, unsent ones included. Notes
+          are not kept. A Hevy file you import is read on this device, and only its sets are kept.
+        </li>
+        <li>
+          The results the app last showed you are kept in this browser, in a database named
+          rca-state, so a reload shows them at once while the app works them out again. For each
+          library it holds one copy of those results: the figures, the dates and the names and
+          labels of your activities, the same things the page shows. It is never uploaded. Signing
+          out and deleting your account clear the account's copy, so does Remove all my activities,
+          and signing in as someone else clears the other account's copy. Nothing is written while
+          you are looking at the sample.
+        </li>
+        <li>
+          The name printed on a shared card stays in this browser: it is kept in local storage under
+          rca.card-name.v1, and it is never uploaded, signed in or not. It is printed only on a card
+          you share or save, and clearing this site's data removes it.
+        </li>
+      </ul>
+      <p>
+        Signing out does not remove these summaries, and they are not shown while you are signed in.
+        Remove all my activities, offered on Profile only when signed out, removes them, as does
+        clearing this site's data.
+      </p>
+
+      <h2>Activity detail recordings on this device</h2>
+      <p>
+        The activity workbench also keeps a bounded recording cache in this browser’s IndexedDB. It
+        holds recorded speed, distance, altitude, heart rate, power, cadence and temperature when
+        present, plus pause markers and lap boundaries. It contains no GPS coordinates or original
+        files and is not uploaded. Recording data is limited to 64 MiB across this browser’s cache;
+        the recordings of the oldest activities are removed first to make room. Summaries remain
+        available after a recording is removed. Re-import its file to restore the detailed view, or
+        explicitly read a retained original from your account when one is available.
+      </p>
+      <p>
+        Account recordings are kept separately from signed-out recordings and other accounts. They
+        are removed from this browser when you sign out. If the browser refuses that cleanup they
+        stay, and the app reads them only for their account. Deleting an activity removes its cached
+        recording, and Remove all my activities removes signed-out recordings. Account deletion also
+        attempts to remove that account’s recordings and reports a local cleanup failure separately.
+        Clearing this site’s browser data removes all recording caches.
+      </p>
+      <p>
+        The cache also keeps one small record for each account that signed out or was deleted in
+        this browser, holding an account identifier and a time, so that a late write for that
+        account is refused. The record for a deleted account stays until you clear this site’s data.
+        The record for a sign-out ends the next time that account signs in here.
+      </p>
+
+      <h2>Saves waiting on this device</h2>
+      <p>
+        Signed in, each activity is first written to a waiting list in this browser’s IndexedDB and
+        saved to your library from there. The list holds the same activity summary the account keeps
+        (name, sport, start, file name and hash, distance, duration, elevation gain and the figures
+        from the analysis). It holds no route, per-second recording or original file. An entry is
+        removed once your library has the activity. If you close the page or lose your connection
+        first, the saves resume the next time you sign in on this device. Signing out asks first
+        when saves are still waiting, then removes the list, and so does deleting your account.
+        Remove all my activities removes every waiting save from this browser too. When a session
+        ends on its own, the list stays so those saves can finish when you sign in again, unless
+        somebody else signs in to this browser first: their sign-in removes the list of any other
+        account.
+      </p>
+
+      <p>
+        Activities this browser kept before you signed in are offered to the account you sign in to,
+        by email address. Adding them saves each one to the account as an import would, with the
+        file name and hash it was kept with, but without its route, and removes the copy from this
+        browser once the account has it. Not now keeps them here. Remove from this browser deletes
+        them without changing the account.
+      </p>
+
+      <h2>With an account</h2>
+      <p>
+        You sign in with Google, using only the <code>openid</code>, <code>email</code> and
+        <code>profile</code> permissions. We never receive your password. Signed in, each activity
+        you analyse is saved to your library, and we keep these until you delete them or delete your
+        account:
+      </p>
+      <ul>
+        <li>
+          <strong>Account:</strong> Google account ID, email, display name, and profile picture
+          address (loaded from Google), and when the account was created.
+        </li>
+        <li>
+          <strong>Sign-in sessions:</strong> a one-way hash of your session token, your account, and
+          its creation and expiry times. The token stays in your browser, in a sign-in cookie that
+          has an expiry date and stays after you close the browser. Sessions end up to 30 days after
+          last use, and at most 90 days after they were created. At most ten are kept; signing in
+          again ends the oldest. Expired sessions are removed in daily cleanup.
+        </li>
+        <li>
+          <strong>Profile settings:</strong> weight, bike and gear weight, units, whether you keep
+          original files, and year of birth and sex if given.
+        </li>
+        <li>
+          <strong>Dated settings:</strong> each weight, max heart rate, threshold power or threshold
+          pace you add on Profile, with the date it takes effect, and for the heart rate and
+          thresholds the sport. Each also records when you last changed it. At most 200.
+        </li>
+        <li>
+          <strong>Account settings:</strong> the ids of the rides whose implausible power you chose
+          to keep, the sport and start second of the runs you count at walking pace, and the view
+          period you pick. Each also records when you last changed it. They hold no activity data.
+          The first time you sign in, any of these this browser already holds are saved to your
+          account, unless the account already has its own.
+        </li>
+        <li>
+          <strong>Server results, where server results are on:</strong> signed out, analysis runs in
+          your browser; signed in, the server also computes your results from the summaries it
+          already holds. This applies to accounts server results are enabled for; for every other
+          account, analysis runs in your browser only. The server keeps the latest copy in the file
+          bucket under your account, and this browser shows it while its own analysis catches up.
+          The copy holds the figures, the dates and the names and labels of your activities, the
+          same things the page shows, and no per-second recording or route data. The database keeps
+          a count of the changes to your activities, profile, dated settings and account settings,
+          which tells the server when to compute again, with the version and time of the last
+          compute, when the last try began, whether one is on its way, the name of the copy and the
+          analysis it was made under; and the time zone this browser reports, saved with your
+          account settings, which sets where your days start. Deleting your account deletes the
+          copy.
+        </li>
+        <li>
+          <strong>Activity summaries:</strong> name (as in the summary kept in this browser), sport,
+          start and save times; file name and SHA-256 hash; distance, duration and elevation gain;
+          and the analysis summary, the same figures as the summary kept in this browser. No
+          per-second recording or route data. A name can name a place, and in a Strava export the
+          file name is the number of the activity on Strava.
+        </li>
+        <li>
+          <strong>What the analysis summary holds:</strong> the activity's id and name; its sport,
+          start time and duration; its distance and elevation gain; whether it has a heart rate and
+          whether it was indoors; how its power was found (measured, estimated or none); quality
+          flags with a count for each kind; the highest heart rate and the average heart rate and
+          power; the time spent moving; best efforts at each length, and by distance for a run;
+          split times; heart-rate blocks; climbs; calibration sums; distributions of heart rate,
+          power and speed; durability and drift figures; a key made from sport and start; whether it
+          was marked a race or a walking pace; and the version numbers of the summary and of the
+          analysis that made it. A summary made or updated by the newest version of the app also
+          holds the middle air temperature the device recorded, with the share of the activity that
+          has one; the label you gave the activity in your Strava export's list (Walk, Hike, Ski or
+          another type); and the local calendar day of the activity compared with its UTC day (one
+          earlier, the same or one later). That shift is not a place and not a UTC offset. Read with
+          the start times, it narrows your time zone to a band of hours, and to about one zone if
+          you often train near local midnight. It is read from the file, never from your device.
+        </li>
+        <li>
+          <strong>Titles and file names of new activities:</strong> an activity saved from now on
+          keeps its title in your library, so a title that names a place or a route is stored with
+          the activity. The name of the file is saved as a hash of the name, <code>rca-</code> and
+          sixteen characters, with the file's extension, so the number of an activity on Strava is
+          not stored as it is. A number has few values, so this keeps it out of plain sight; it is
+          not secrecy. Activities saved before keep the title and file name they were saved with,
+          also when they are rebuilt. A name you give an activity on its page is kept with the
+          activity and is not changed when it is rebuilt; signed in, the library keeps it as you
+          typed it.
+        </li>
+        <li>
+          <strong>Original files:</strong> only while
+          <strong>Keep original files in my library</strong> is on, and uploaded only then. An
+          original holds your full GPS track, including where you start and finish, and every
+          recorded second of heart rate and power. It is stored in Cloudflare R2, and whoever runs
+          this service can read it. Turning it off deletes them and keeps the summaries. A route
+          outline is drawn from your original only when you ask for it, with Show route.
+        </li>
+        <li>
+          <strong>Lifting sets:</strong> each set you log, with its date, exercise, equipment, its
+          place in that day's order, reps, load in kilograms, effort (RPE), whether it was a
+          warm-up, an optional time of day with how exact it is, and when it last changed. The
+          exercise is a short name you may type yourself, so it can hold any words. Notes are not
+          kept. Your account also holds a count of its sets and a number that changes with each
+          write. Deleting your account removes them all.
+        </li>
+        <li>
+          <strong>Daily counts:</strong> per account, downloads, saves, deletions, uploads, profile
+          changes, dated-setting changes and library reads, kept about a week, up to eight UTC days.
+          When you create or delete an account, a one-way code made from your Google ID with a
+          server key is written beside the number of accounts that ID has created today and, on
+          deletion, that day's counts. These are kept about two days. They hold no name, email or
+          activity, and stop deleting an account and signing up again the same day from resetting
+          the counts.
+        </li>
+        <li>
+          <strong>Deletion record:</strong> when you delete your account, a random account ID and
+          the time are kept for 100 days, so that restoring the database from an older copy does not
+          bring your account back. It holds no name, email, Google ID or activity.
+        </li>
+        <li>
+          <strong>Bookkeeping:</strong> activity IDs, a key from each activity's sport and start,
+          digest versions, your activity count and digest bytes, whether and when deletion started,
+          when your profile last changed, and an upload reservation token while a file uploads.
+        </li>
+      </ul>
+      <p>
+        Signed in, your settings are also kept in this browser's local storage, so signing out shows
+        your latest values.
+      </p>
+
+      <h2>Storage, logs and backups</h2>
+      <p>
+        Accounts, sessions, settings, summaries, daily counts and the size of each kept original are
+        in a Cloudflare D1 database, with short-lived rows for uploads in progress and for account
+        deletions not yet finished. Original files are in a private Cloudflare R2 bucket, under keys
+        that include your account and activity IDs. Cloudflare hosts and processes this data as our
+        provider, and Google processes sign-in.
+      </p>
+      <p>
+        Cloudflare also keeps a point-in-time history of the database, between 7 and 30 days
+        depending on the plan, which lets us undo a bad deploy. Data you delete can stay in that
+        history until it expires. Deleted accounts are removed again if we ever rewind the database.
+      </p>
+      <p>
+        Error logs hold a request ID, the error type and, for a saved activity that cannot be read,
+        its ID. They never hold request bodies, files, tokens or query strings.
+      </p>
+      <p>
+        Cloudflare's request logs may include each request's network address, approximate location,
+        browser user agent and the address of the request (URL), which can carry the one-time Google
+        sign-in code and state, and the code cannot be reused. The network address is used only as a
+        rate-limit key. Request and error logs are kept three days on Cloudflare's Free plan;
+        retention depends on the plan.
+      </p>
+      <p>
+        Cookies are strictly necessary only: the sign-in cookie, and two cookies that last ten
+        minutes and protect the Google sign-in. There are no tracking or advertising cookies.
+      </p>
+      <p>
+        If backups are run, each is an encrypted archive of the database: account identifiers, email
+        addresses, session hashes and activity summaries, plus a list of original-file keys and
+        sizes, but not the files.
+      </p>
+      <p>
+        It is a downloadable artifact of the public GitHub repository, so anyone who can read the
+        repository can download it. Age encryption is its only protection, and the private key is
+        kept outside GitHub. Each archive is kept up to 90 days, then deleted, and deleted data can
+        remain in backups until then.
+      </p>
+
+      <h2>How to delete your data</h2>
+      <p>On the <a href="/#/profile">Profile</a> page you can:</p>
+      <ul>
+        <li>
+          Turn off <strong>Keep original files in my library</strong> to delete stored originals and
+          keep summaries.
+        </li>
+        <li>
+          Delete one activity from <strong>Saved library</strong>, or from
+          <strong>Kept in this browser</strong> when signed out. This removes its summary and any
+          original file at once, or in the next daily cleanup if deleting the file fails.
+        </li>
+        <li>
+          Choose <strong>Remove all my activities</strong> when signed out to remove every summary
+          kept in this browser.
+        </li>
+        <li>Clear your year of birth, or choose <strong>Prefer not to say</strong> for sex.</li>
+        <li>
+          Choose <strong>Delete account</strong>. It removes your account, sessions, profile, dated
+          settings, account settings, lifting sets, activity summaries and original files. It does
+          not clear this browser's copy of your settings or summaries kept here before you signed
+          in, until you clear this site's data or use Remove all my activities while signed out.
+        </li>
+      </ul>
+      <p>
+        On the <a href="/#/lift">Lift</a> page, choose a set and then <strong>Delete</strong> to
+        remove that lifting set.
+      </p>
+
+      <h2>Your data file</h2>
+      <p>
+        Signed in, <strong>Download my data</strong> on the Profile page gives one JSON file: its
+        format and time, your account name and email, profile settings, your dated settings, your
+        account settings, every lifting set you have logged with all its stored fields, and each
+        saved activity's ID, sport, start, name, file name, whether an original is stored, save time
+        and summary. It has no original files, and it says how many saved activities could not be
+        read.
+      </p>
+
+      <h2>Rights and changes</h2>
+      <p>
+        You may have rights to access, correct, delete or restrict your data, which you can request
+        as above. The service is not directed at children, and this page's date changes with the
+        policy.
+      </p>
+
+      <p class="updated">Last updated 10 November 2026</p>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><a href="/">RunningCyclingAnalysis</a> · <a href="/#/profile">Profile</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

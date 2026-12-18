@@ -1,0 +1,1 @@
+var e={run:`running`,ride:`cycling`};export{e as t};

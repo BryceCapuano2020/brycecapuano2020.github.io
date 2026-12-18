@@ -1,0 +1,1 @@
+var e={thresholds:`method-thresholds`,grades:`method-grades`,energy:`method-energy`,lift:`method-lift`,liftGrade:`method-lift-grade`,heart:`method-hr`,accuracy:`method-accuracy`,how:`method-how`};export{e as t};
