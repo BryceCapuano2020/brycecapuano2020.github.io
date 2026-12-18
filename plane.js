@@ -1,9 +1,6 @@
-const MIN_LINES = 250
-const MAX_LINES = 160000
-const complexity = (p) => p.complex ?? Math.max(-10, Math.min(10, -10 + (20 * Math.log10(p.lines / MIN_LINES)) / Math.log10(MAX_LINES / MIN_LINES)))
 const INSET = 4
 const place = (v) => INSET + ((v + 10) / 20) * (100 - 2 * INSET)
-const pos = (p) => ({ x: place(complexity(p)), y: place(-p.useful) })
+const pos = (p) => ({ x: place(p.complex), y: place(-p.useful) })
 const ext = 'target="_blank" rel="noopener noreferrer"'
 const repoUrl = (p) => `https://github.com/BryceCapuano2020/${p.repo}`
 const title = (p) => {
