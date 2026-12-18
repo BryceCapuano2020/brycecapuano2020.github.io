@@ -1,1 +1,0 @@
-import{_n as e}from"./grades-BQQK7xKK.js";import{r as t,t as n}from"./pageHeading-CxByI46j.js";function r(t){return e(String(Math.round(t)))}var i=t();function a({children:e,className:t,action:r}){let a=(0,i.jsx)(`h1`,{id:n,tabIndex:-1,className:t,children:e});return r==null?a:(0,i.jsxs)(`div`,{className:`page-heading`,children:[a,r]})}export{r as n,a as t};

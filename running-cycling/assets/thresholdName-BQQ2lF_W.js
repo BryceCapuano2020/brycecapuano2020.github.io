@@ -1,0 +1,1 @@
+import{Y as e}from"./grades-BxNY0KVF.js";var t={run:`${e.run} threshold`,ride:`${e.ride} threshold`},n={half:`Half-marathon`,ride:`Functional threshold power`};export{t as n,n as t};

@@ -10,4 +10,4 @@ window.PROJECTS = [
   { name: 'SF Rentals', desc: 'Charts SF rent trends from Craigslist listings', taste: 0, useful: 4, live: '/sfrentalanalysis/', repo: 'SFRentalAnalysis' },
   { name: 'Nutrition Coach', desc: 'Like MyFitnessPal but worse', taste: -7, useful: 4.5, repo: 'nutrition-coach-app' }
 ]
-window.TABLE_ORDER = ['Ingot', 'Paper TV', 'Ghost Race', 'MV Path', 'SF Rentals']
+window.TABLE_ORDER = ['Ingot', 'Paper TV', 'Ghost Race', 'Run vs Ride', 'MV Path', 'SF Rentals']
