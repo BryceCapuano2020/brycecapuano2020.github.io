@@ -1,0 +1,1 @@
+function e(e){return e?.capture_method.endsWith(`_unverified`)===!0}function t(t,n){return t.reduce((t,r)=>t+r.citations.filter(t=>e(n.get(t.snapshot_id))).length,0)}function n(e){return`${e} ${e===1?`quote`:`quotes`} could not be checked again`}export{t as n,n as r,e as t};

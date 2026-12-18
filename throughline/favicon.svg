@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#100f0d"/>
+  <!-- Serif "T" (Playfair-like): bracketed cap bar + stem with serif foot -->
+  <g fill="#f5f1e8">
+    <rect x="14" y="15.5" width="36" height="5.6" rx="1"/>
+    <rect x="29" y="15.5" width="6" height="34.5" rx="1"/>
+    <rect x="23.5" y="46.6" width="17" height="3.6" rx="1"/>
+  </g>
+  <!-- The through-line: a persimmon hairline threading across the mark -->
+  <rect x="6" y="34.7" width="52" height="2.2" rx="1.1" fill="#e8704f"/>
+</svg>

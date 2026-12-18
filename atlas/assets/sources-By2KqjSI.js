@@ -1,0 +1,1 @@
+function e(e){let t=new Set(e.claims.flatMap(e=>e.citations.map(e=>e.source_id))),n=new Map;for(let r of e.sources.filter(e=>t.has(e.id)))n.set(r.kind,(n.get(r.kind)??0)+1);return[...n.entries()].map(([e,t])=>({kind:e,count:t})).sort((e,t)=>t.count-e.count)}export{e as t};
