@@ -76,7 +76,9 @@ addEventListener('keydown', (e) => {
   if (e.key.toLowerCase() === 'e' && !e.metaKey && !e.ctrlKey && !e.altKey) setEditing(!plane.classList.contains('edit'))
 })
 if (location.search.includes('edit')) setEditing(true)
-const rank = (p) => { const i = window.TABLE_ORDER.indexOf(p.name); return i < 0 ? window.TABLE_ORDER.length : i }
-const ordered = [...window.PROJECTS].sort((a, b) => rank(a) - rank(b))
-document.querySelector('#table tbody').innerHTML = ordered.map((p) => `<tr><td>${title(p)}</td><td class="desc">${p.desc}</td><td class="gh"><a ${ext} href="${repoUrl(p)}" aria-label="${p.name} on GitHub">${GH}</a></td></tr>`).join('')
+const byName = (n) => window.PROJECTS.find((p) => p.name === n)
+const row = (p, cls = '') => `<tr class="${cls}"><td>${title(p)}</td><td class="desc">${p.desc}</td><td class="gh"><a ${ext} href="${repoUrl(p)}" aria-label="${p.name} on GitHub">${GH}</a></td></tr>`
+const table = document.getElementById('table')
+table.querySelector('tbody').innerHTML = window.TABLE_ORDER.map((n) => row(byName(n))).join('') + window.TABLE_MORE.map((n) => row(byName(n), 'more')).join('') + '<tr class="morebtn"><td colspan="3"><button>More</button></td></tr>'
+table.querySelector('button').addEventListener('click', (e) => { e.target.textContent = table.classList.toggle('open') ? 'Less' : 'More' })
 if (location.protocol === 'file:') document.querySelectorAll('a[href^="/"]').forEach((a) => (a.href = '.' + a.getAttribute('href').replace(/\/(\?.*)?$/, '/index.html$1')))
