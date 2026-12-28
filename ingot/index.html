@@ -1,53 +1,36 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ingot</title>
-<meta name="description" content="A personal finance app with an MCP server for agents. Try the demo on made-up data.">
-<meta property="og:title" content="Ingot"><meta property="og:description" content="A personal finance app with an MCP server for agents."><meta property="og:image" content="https://brycecapuano2020.github.io/ingot/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Personal finance app on Plaid, with an MCP server for agents.">
+<meta property="og:title" content="Ingot"><meta property="og:description" content="Personal finance app on Plaid, with an MCP server for agents."><meta property="og:image" content="https://brycecapuano2020.github.io/ingot/images/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/ingot/demo/favicon.svg">
 <style>
-:root{--ink:#1d1b18;--muted:#6b655b;--line:#e7e3db;--bg:#f7f5f1;--gold:#c8961e;--soft:#efe0bf}
+:root{color-scheme:light;--ink:#1d302a;--line:#d8dfd5;--paper:#f8f9f3}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif}
-a{color:inherit}a:focus-visible{outline:3px solid #9e7410;outline-offset:3px}
-.wrap{max-width:1120px;margin:auto;padding:0 32px}
-.nav{height:84px;display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.nav a{text-decoration:none}
-.brand{font-weight:750;font-size:22px;letter-spacing:-.05em;display:flex;gap:10px;align-items:center}
-.mark{width:26px;height:20px;background:var(--gold);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
-.hero{padding:56px 0 48px;max-width:760px}
-h1{font-size:clamp(36px,5.4vw,58px);line-height:1.06;letter-spacing:-.05em;margin:0 0 20px}
-.hero p{font-size:19px;color:var(--muted);margin:0;max-width:620px}
-.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-.cta a{padding:13px 20px;border-radius:8px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid var(--ink)}
-.cta a:first-child{background:var(--ink);color:#fff}
-img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 16px 48px #45382312}
-section{padding:72px 0 0}
-.row{display:grid;grid-template-columns:1fr 1.9fr;gap:48px;align-items:center}
-h2{font-size:27px;line-height:1.2;letter-spacing:-.035em;margin:0 0 12px}
-section p{color:var(--muted);margin:0 0 12px}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:28px 0 0;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.nums dt{font-size:13px;color:var(--muted)}.nums dd{margin:4px 0 0;font-size:24px;font-weight:700;letter-spacing:-.03em}
-ol{margin:0;padding-left:20px;color:var(--muted);max-width:720px}li{margin:0 0 10px;padding-left:6px}
-footer{padding:64px 0 48px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:820px){.wrap{padding:0 20px}.row{grid-template-columns:1fr;gap:22px}.hero{padding:28px 0 36px}section{padding-top:56px}.nums{grid-template-columns:1fr 1fr}}
-</style></head><body><div class="wrap">
-<nav class="nav"><span class="brand"><span class="mark"></span>Ingot</span><a href="/">Bryce Capuano</a></nav>
-<main>
-<header class="hero"><h1>All my money in one app, open to agents.</h1>
-<p>Ingot syncs my banks, sorts the spending, plans the month and tracks net worth. An assistant can do the same work through 54 tools, and I can undo what it did.</p>
-<div class="cta"><a href="/ingot/demo/?demo">Try the demo</a><a href="https://github.com/BryceCapuano2020/finances">Read the code</a></div></header>
-<a href="/ingot/demo/?demo"><img src="images/overview.webp" width="1600" height="1075" alt="Spending in December against the plan, with a calendar of days"></a>
-<section class="row"><div><h2>Where the money goes</h2><p>Income on the left, categories and savings on the right. Striped parts are still expected this month.</p></div><img loading="lazy" src="images/cashflow.webp" width="1600" height="1075" alt="Cash flow from income to categories and savings"></section>
-<section class="row"><div><h2>Every charge, easy to fix</h2><p>Search, split, tag or change many at once. Rules sort the next ones.</p></div><img loading="lazy" src="images/transactions.webp" width="1600" height="1075" alt="The list of transactions with one charge open"></section>
-<section class="row"><div><h2>Net worth and returns</h2><p>Cash, investments and debt over time, next to the S&amp;P 500.</p></div><img loading="lazy" src="images/wealth.webp" width="1600" height="1075" alt="Net worth over a year, split into cash, investments and debt"></section>
-<section class="row"><div><h2>Agents work here too</h2><p>Each agent gets its own access and a daily limit. Everything it changes is listed, and one Undo takes back the whole session.</p></div><img loading="lazy" src="images/activity.webp" width="1600" height="1075" alt="Activity with two changes by Claude and an Undo for the session"></section>
-<section><h2>How it was made</h2>
-<ol><li>AI agents wrote the code. I decided what to build, set the rules and designed how their work is checked.</li>
-<li>The agent that builds a change never sees the hidden tests.</li>
-<li>A second agent tries to break each change and runs those tests.</li>
-<li>Before a release, the full suite runs on the exact version that would go live. It once stopped a release because a search took 0.18 seconds, and the limit is 0.15.</li></ol>
-<dl class="nums"><div><dt>Pull requests merged</dt><dd>1,036</dd></div><div><dt>Versions checked</dt><dd>1,037</dd></div><div><dt>Sent back</dt><dd>247</dd></div><div><dt>Releases</dt><dd>29</dd></div></dl>
-<p style="margin-top:14px;font-size:14px">December 11 to 27, 2026.</p></section>
-</main>
-<footer><span>All figures are made up.</span><a href="https://github.com/BryceCapuano2020/finances">GitHub</a></footer>
-</div></body></html>
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 "Times New Roman",Times,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #85aa8c;outline-offset:4px}
+main{max-width:980px;margin:auto;padding:28px 36px 64px}
+h1{font-size:38px;font-weight:400;line-height:1.1;margin:28px 0 10px}
+h2{font-size:22px;font-weight:400;margin:44px 0 8px}
+p{margin:0 0 12px;max-width:680px}
+.links a{margin-right:22px}
+figure{margin:0}img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+figcaption{font-size:16px;margin-top:6px}
+.first{margin:26px 0 30px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:720px){main{padding:20px 20px 48px}.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<a href="/">Bryce Capuano</a>
+<h1>Ingot</h1>
+<p>Personal finance app. It syncs my banks through Plaid. It also has an MCP server, so Claude can read and edit the same data.</p>
+<p class="links"><a href="/ingot/demo/?demo">Demo</a><a href="https://github.com/BryceCapuano2020/finances">GitHub</a></p>
+<figure class="first"><a href="/ingot/demo/?demo"><img src="images/overview.webp" width="1600" height="1075" alt="Spending in December against the plan, with a calendar of days"></a><figcaption>Spending this month. The figures here are made up.</figcaption></figure>
+<div class="grid">
+<figure><a href="images/cashflow.webp"><img src="images/cashflow.webp" width="1600" height="1075" alt="Income flowing into categories and savings"></a><figcaption>Cash flow</figcaption></figure>
+<figure><a href="images/transactions.webp"><img src="images/transactions.webp" width="1600" height="1075" alt="The list of transactions with one open"></a><figcaption>Transactions</figcaption></figure>
+<figure><a href="images/wealth.webp"><img src="images/wealth.webp" width="1600" height="1075" alt="Net worth over a year"></a><figcaption>Net worth</figcaption></figure>
+<figure><a href="images/activity.webp"><img src="images/activity.webp" width="1600" height="1075" alt="A log of changes, two of them by Claude"></a><figcaption>Change log, with Undo</figcaption></figure>
+</div>
+<h2>How it was made</h2>
+<p>AI agents wrote the code between December 11 and 27, 2026. I decided what to build and set up how the work gets checked. A second agent reviews each change and runs tests the first one never sees. 1,036 pull requests were merged. Of 1,037 versions checked, 247 were sent back.</p>
+</main></body></html>
