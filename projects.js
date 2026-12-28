@@ -1,5 +1,5 @@
 window.PROJECTS = [
-  { name: 'Ingot', desc: 'Personal finance on Plaid, with an MCP server for agents', key: true, taste: 8, useful: 9.5, live: '/ingot/demo/?demo', repo: 'finances' },
+  { name: 'Ingot', desc: 'Personal finance on Plaid, with an MCP server for agents', key: true, taste: 8, useful: 9.5, live: '/ingot/', repo: 'finances' },
   { name: 'Paper TV', desc: 'TV home screen replacement', key: true, taste: -0.5, useful: 9.5, live: '/firetv-paper/', repo: 'firetv-paper' },
   { name: 'MV Path', desc: 'Mill Valley bike path flood checker', taste: 1.5, useful: 7.5, live: 'https://brycecapuano2020.github.io/mv-path-flood/', repo: 'mv-path-flood' },
   { name: 'Run vs Ride', desc: 'Running, cycling and lifting training analysis, computed server-side', taste: -1.5, useful: -3, live: '/running-cycling/', repo: 'RunningCyclingAnalysis' },
