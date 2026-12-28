@@ -1,0 +1,42 @@
+name: Ingot demo
+on:
+  schedule:
+    - cron: "40 16 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: ingot-demo
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: BryceCapuano2020/finances
+          path: finances-source
+          fetch-depth: 0
+      - id: release
+        run: |
+          tag="$(git -C finances-source tag --list 'deploy-*' --sort=-refname | head -n 1)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          [ "$tag" = "$(cat ingot/release.txt 2>/dev/null)" ] || echo "new=true" >> "$GITHUB_OUTPUT"
+      - if: steps.release.outputs.new == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: steps.release.outputs.new == 'true'
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv finances-source "$RUNNER_TEMP/finances"
+          bash scripts/build-ingot-demo.sh "$RUNNER_TEMP/finances" "$TAG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A ingot
+          git commit -m "Ingot demo from $TAG"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
