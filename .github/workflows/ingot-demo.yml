@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: BryceCapuano2020/finances
+          repository: BryceCapuano2020/ingot
           path: finances-source
           fetch-depth: 0
       - id: release
