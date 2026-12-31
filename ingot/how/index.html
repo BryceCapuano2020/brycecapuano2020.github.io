@@ -38,7 +38,7 @@ table{border-collapse:collapse;margin:8px 0 14px}td{border-bottom:1px solid var(
 
 <h2>What enforces the rules</h2>
 <p>Agents do not always follow prompts. Five of these eight rules are enforced by code.</p>
-<table class="rules"><tr><td>The main branch changes only through pull requests</td><td>GitHub setting</td></tr><tr><td>Code with type or style errors cannot be uploaded</td><td>Git hook</td></tr><tr><td>A version merges only after it passes tests and review</td><td>Merge script</td></tr><tr><td>The website does not calculate amounts</td><td>A test</td></tr><tr><td>Only code on the main branch can be released</td><td>Release script</td></tr><tr><td>Agents that write code do not open the hidden tests</td><td>Prompt</td></tr><tr><td>The reviewing agent did not write the change</td><td>Prompt</td></tr><tr><td>Bryce approves each release</td><td>Prompt</td></tr></table>
+<table class="rules"><tr><td>The main branch changes only through pull requests</td><td>GitHub setting</td></tr><tr><td>Code with type or style errors cannot be uploaded</td><td>Git hook</td></tr><tr><td>A version merges only after it passes tests and review</td><td>Merge script</td></tr><tr><td>The website does not calculate amounts</td><td>A test</td></tr><tr><td>Only code on the main branch can be released</td><td>Release script</td></tr><tr><td>Agents that write code do not open the hidden tests</td><td>Prompt</td></tr><tr><td>The reviewing agent did not write the change</td><td>Prompt</td></tr><tr><td>Releases need Bryce's approval</td><td>Prompt</td></tr></table>
 
 <h2>Example of a bug found in review</h2>
 <p>When a new investment account is linked, Ingot asks whether it replaces an existing one. Any balance left over in the old account can be kept or removed.</p>
